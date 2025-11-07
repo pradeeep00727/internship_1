@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation Confirmed - Dine Flow</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f3e8ff;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .success-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(91, 33, 182, 0.2);
+        }
+        h1 { color: #5b21b6; }
+        .success-icon { font-size: 3rem; margin-bottom: 20px; }
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #7c3aed;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-icon">✅</div>
+        <h1>Reservation Confirmed!</h1>
+        <p>Thank you, {{ name }}! Your table for {{ guests }} guests on {{ date }} at {{ time }} has been reserved.</p>
+        <p>We'll contact you shortly to confirm the details.</p>
+        <a href="{{ url_for('index') }}" class="back-btn">Back to Home</a>
+    </div>
+</body>
+</html>

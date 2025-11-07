@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu - Dine Flow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Background decoration */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="20" cy="80" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Header */
+    .header {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 2rem 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 2rem;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: white;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 300;
+    }
+
+    /* Navigation tabs */
+    .menu-nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .nav-tab:hover,
+    .nav-tab.active {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    /* Main content */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Section styling */
+    .section {
+      margin-bottom: 4rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: white;
+      margin-bottom: 1rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 300;
+    }
+
+    /* Trending dish special styling */
+    .trending-dish {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      border-radius: 25px;
+      padding: 2rem;
+      margin-bottom: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trending-dish::before {
+      content: '🔥 TRENDING';
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+    }
+
+    .trending-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .trending-image {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    .trending-image img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .trending-image:hover img {
+      transform: scale(1.05);
+    }
+
+    .trending-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .trending-info .price {
+      font-size: 1.5rem;
+      color: #ffd93d;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .trending-info .rating {
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .trending-info .description {
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Regular dish grid */
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .dish-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .dish-image {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .dish-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .dish-card:hover .dish-image img {
+      transform: scale(1.1);
+    }
+
+    .dish-info {
+      padding: 1.5rem;
+    }
+
+    .dish-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .dish-info .price {
+      font-size: 1.2rem;
+      color: #ffd93d;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .dish-info .rating {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .stars {
+      color: #ffd93d;
+    }
+
+    /* Action buttons */
+    .dish-actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .like-btn,
+    .add-to-cart-btn {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .like-btn {
+      background: rgba(255, 107, 107, 0.2);
+      color: #ff6b6b;
+      border: 1px solid rgba(255, 107, 107, 0.3);
+    }
+
+    .like-btn:hover {
+      background: rgba(255, 107, 107, 0.3);
+      transform: scale(1.05);
+    }
+
+    .add-to-cart-btn {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .add-to-cart-btn:hover {
+      background: linear-gradient(135deg, #5a67d8, #6b46c1);
+      transform: scale(1.05);
+    }
+
+    /* Rating and comment section */
+    .rate-comment {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+
+    .rate-comment input,
+    .rate-comment textarea {
+      width: 100%;
+      padding: 0.7rem;
+      margin-bottom: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .rate-comment input::placeholder,
+    .rate-comment textarea::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .rate-comment button {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .rate-comment button:hover {
+      background: linear-gradient(135deg, #5a67d8, #6b46c1);
+      transform: translateY(-2px);
+    }
+
+    /* Category filtering */
+    .category-section {
+      display: none;
+    }
+
+    .category-section.active {
+      display: block;
+    }
+
+    .category-section.all {
+      display: block;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .trending-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .dish-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .container {
+        padding: 1rem;
+      }
+      
+      .menu-nav {
+        gap: 1rem;
+      }
+      
+      .nav-tab {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Smooth animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dish-card {
+      animation: fadeInUp 0.6s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-content">
+      <h1>🍽️ Dine Flow Menu</h1>
+      <p>Discover flavors that match your emotions</p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="container">
+    <div class="menu-nav">
+      <div class="nav-tab active" data-category="all">🍽️ All Items</div>
+      <div class="nav-tab" data-category="appetizers">🥗 Appetizers</div>
+      <div class="nav-tab" data-category="main-course">🍛 Main Course</div>
+      <div class="nav-tab" data-category="desserts">🍰 Desserts</div>
+      <div class="nav-tab" data-category="beverages">🥤 Beverages</div>
+    </div>
+
+    <!-- Trending Dish Section -->
+    <div class="section">
+      <div class="trending-dish">
+        <div class="trending-content">
+          <div class="trending-image">
+            <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=500&h=300&fit=crop" alt="Butter Chicken">
+          </div>
+          <div class="trending-info">
+            <h3>Butter Chicken</h3>
+            <div class="price">₹250</div>
+            <div class="rating">
+              <span class="stars">⭐⭐⭐⭐⭐</span>
+              <span>4.8 (124 reviews)</span>
+            </div>
+            <div class="description">
+              Rich, creamy tomato-based curry with tender chicken pieces, perfectly spiced and served with basmati rice. A customer favorite that never disappoints.
+            </div>
+            <div class="dish-actions">
+              <button class="like-btn">❤️ Like (89)</button>
+              <button class="add-to-cart-btn">🛒 Add to Cart</button>
+            </div>
+            <div class="rate-comment">
+              <input type="number" min="1" max="5" placeholder="Rate this dish (1-5)">
+              <textarea rows="2" placeholder="Share your experience..."></textarea>
+              <button>Submit Review</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Items Section -->
+    <div class="section category-section all active" id="all">
+      <div class="section-header">
+        <h2 class="section-title">🍴 Complete Menu</h2>
+        <p class="section-subtitle">All our carefully crafted dishes with love and authentic flavors</p>
+      </div>
+      
+      <div class="dish-grid">
+        <!-- All dishes will be shown here -->
+      </div>
+    </div>
+
+    <!-- Appetizers Section -->
+    <div class="section category-section" id="appetizers">
+      <div class="section-header">
+        <h2 class="section-title">🥗 Appetizers</h2>
+        <p class="section-subtitle">Perfect starters to awaken your taste buds</p>
+      </div>
+      
+      <div class="dish-grid">
+        <div class="dish-card">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&h=200&fit=crop" alt="Paneer Tikka">
+          </div>
+          <div class="dish-info">
+            <h3>Paneer Tikka</h3>
+            <div class="price">₹180</div>
+            <div class="rating">
+              <span class="stars">⭐⭐⭐⭐⭐</span>
+              <span>4.6 (67 reviews)</span>
+            </div>
+            <div class="dish-actions">
+              <button class="like-btn">❤️ Like (45)</button>
+              <button class="add-to-cart-btn">🛒 Add to Cart</button>
+            </div>
+            <div class="rate-comment">
+              <input type="number" min="1" max="5" placeholder="Rate this dish (1-5)">
+              <textarea rows="2" placeholder="Share your experience..."></textarea>
+              <button>Submit Review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=200&fit=crop" alt="Chicken Wings">
+          </div>
+          <div class="dish-info">
+            <h3>Spicy Chicken Wings</h3>
+            <div class="price">₹210</div>
+            <div class="rating">
+              <span class="stars">⭐⭐⭐⭐⭐</span>
+              <span>4.5 (89 reviews)</span>
+            </div>
+            <div class="dish-actions">
+              <button class="like-btn">❤️ Like (67)</button>
+              <button class="add-to-cart-btn">🛒 Add to Cart</button>
+            </div>
+            <div class="rate-comment">
+              <input type="number" min="1" max="5" placeholder="Rate this dish (1-5)">
+              <textarea rows="2" placeholder="Share your experience..."></textarea>
+              <button>Submit Review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1529059997568-3d847b1154f0?w=400&h=200&fit=crop" alt="Fish Fry">
+          </div>
+          <div class="dish-info">
+            <h3>Crispy Fish Fry</h3>
+            <div class="price">₹190</div>
+            <div class="rating">
+              <span class="stars">⭐⭐⭐⭐☆</span>
+              <span>4.3 (45 reviews)</span>
+            </div>
+            <div class="dish-actions">
+              <button class="like-btn">❤️ Like (34)</button>
+              <button class="add-to-cart-btn">🛒 Add to Cart</button>
+            </div>
+            <div class="rate-comment">
+              <input type="number" min="1" max="5" placeholder="Rate this dish (1-5)">
+              <textarea rows="2" placeholder="Share your experience..."></textarea>
+              <button>Submit Review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=200&fit=crop" alt="Mutton Kebab">
+          </div>
+          <div class="dish-info">
+            <h3>Mutton Seekh Kebab</h3>
+            <div class="price">₹250</div>
+            <div class="rating">
+              <span class="stars">⭐⭐⭐⭐⭐</span>
+              <span>4.8 (123 reviews)</span>
+            </div>
+            <div class="dish-actions">
+              <button class="like-btn">❤️ Like (89)</button>
+              <button class="add-to-cart-btn">🛒 Add to Cart</button>
+            </div>
+            <div class="rate-comment">
+              <input type="number" min="1" max="5" placeholder="Rate this dish (1-5)">
+              <textarea rows="2" placeholder="Share your experience..."></textarea>
+              <button>Submit Review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=200&fit=crop" alt="Spring Rolls">
+          </div>
+          <div class="dish-info">
+            <h3>Veg Spring Rolls</h3>
+            <div class="price">₹140</div>
+            <div class="rating">
+              <span class="stars">⭐⭐⭐⭐☆</span>
+              <span>4.2 (56 reviews)</span>
+            </div>
+            <div class="dish-actions">
+              <button class="like-btn">❤️ Like (38)</button>
+              <button class="add-to-cart-btn">🛒 Add to Cart</button>
+            </div>
+            <div class="rate-comment">
+              <input type="number" min="1" max="5" placeholder="Rate this dish (1-5)">
+              <textarea rows="2" placeholder="Share your experience..."></textarea>
+              <button>Submit Review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&h=200&fit=crop" alt="Chicken Tikka">
+          </div>
+          <div class="dish-info">
+            <h3>Chicken Tikka</h3>
+            <div class="price">₹220</div>
+            <div class="rating">
+              <span class="stars">⭐⭐⭐⭐⭐</span>
+              <span>4.7 (98 reviews)</span>
+            </div>
+            <div class="dish-actions">
+              <button class="like-btn">❤️ Like (76)</button>
+              <button class="add-to-cart-btn">🛒 Add to Cart</button>
+            </div>
+            <div class="rate-comment">
+              <input type="number" min="1" max="5" placeholder="Rate this dish (1-5)">
+              <textarea rows="2" placeholder="Share your experience..."></textarea>
+              <button>Submit Review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400&h=200&fit=crop" alt="Samosa">
+          </div>
+          <div class="dish-info">
+            <h3>Crispy Samosa</h3>
+            <div class="price">₹60</div>
+            <div class="rating">
+              <span class="stars">⭐⭐⭐⭐☆</span>
+              <span>4.1 (78 reviews)</span>
+            </div>
+            <div class="dish-actions">
+              <button class="like-btn">❤️ Like (45)</button>
+              <button class="add-to-cart-btn">🛒 Add to Cart</button>
+            </div>
+            <div class="rate-comment">
+              <input type="number" min="1" max="5" placeholder="Rate this dish (1-5)">
+              <textarea rows="2" placeholder="Share your experience..."></textarea>
+              <button>Submit Review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=200&fit=crop" alt="Aloo Tikki">
+          </div>
+          <div class="dish-info">
+            <h3>Aloo Tikki Chat</h3>
+            <div class="price">₹80</div>
+            <div class="rating">
+              <span class="stars">⭐⭐⭐⭐☆</span>
+              <span>4.3 (62 reviews)</span>
+            </div>
+            <div class="dish-actions">
+              <button class="like-btn">❤️ Like (32)</button>
+              <button class="add-to-cart-btn">🛒 Add to Cart</button>
+            </div>
+            <div class="rate-comment">
+              <input type="number" min="1" max="5" placeholder="Rate this dish (1-5)">
+              <textarea rows="2" placeholder="Share your experience..."></textarea>
+              <button>Submit Review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1563379091229-5e1e5c19b838?w=400&h=200&fit=crop" alt="Pakora">
+          </div>
+          <div class="dish-info">
+            <h3>Mixed Pakora</h3>
+            <div class="price">₹120</div>
+            <div class="rating">
+              <span class="stars">⭐⭐⭐⭐☆</span>
+              <span>4.0 (89 reviews)</span>
+            </div>
+            <div class="dish-actions">
+              <button class="like-btn">❤️ Like (54)</button>
+              <button class="add-to-cart-btn">🛒 Add to Cart</button>
+            </div>
+            <div class="rate-comment">
+              <input type="number" min="1" max="5" placeholder="Rate this dish (1-5)">
+              <textarea rows="2" placeholder="Share your experience..."></textarea>
+              <button>Submit Review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=400&h=200&fit=crop" alt="Dhokla">
+          </div>
+          <div class="dish-info">
+            <h3>Gujarati Dhokla</h3>
+            <div class="price">₹100</div>
+            <div class="rating">
+              <span class="stars">⭐⭐⭐⭐☆</span>
+              <span>4.2 (45 reviews)</span>
+            </div>
+            <div class="dish-actions">
+              <button class="like-btn">❤️ Like (28)</button>
+              <button class="add-to-cart-btn">🛒 Add to Cart</button>
+            </div>
+            <div class="rate-comment">
+              <input type="number" min="1" max="5" placeholder="Rate this dish (1-5)">
+              <textarea rows="2" placeholder="Share your experience..."></textarea>
+              <button>Submit Review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400&h=200&fit=crop" alt="Prawn Koliwada">
+          </div>
+          <div class="dish-info">
+            <h3>Prawn Koliwada</h3>
+            <div class="price">₹280</div>
+            <div class="rating">
+              <span class="stars">⭐⭐⭐⭐⭐</span>
+              <span>4.5 (67 reviews)</span>
+            </div>
+            <div class="dish-actions">
+              <button class="like-btn">❤️ Like (52)</button>
+              <button class="add-to-cart-btn">🛒 Add to Cart</button>
+            </div>
+            <div class="rate-comment">
+              <input type="number" min="1" max="5" placeholder="Rate this dish (1-5)">
+              <textarea rows="2" placeholder="Share your experience..."></textarea>
+              <button>Submit Review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&h=200&fit=crop" alt="Chicken Lollipop">
+          </div>
+          <div class="dish-info">
+            <h3>Chicken Lollipop</h3>
+            <div class="price">₹240</div>
+            <div class="rating">
+              <span class="stars">⭐⭐⭐⭐⭐</span>
+              <span>4.6 (89 reviews)</span>
+            </div>
+            <div class="dish-actions">
+              <button class="like-btn">❤️ Like (67)</button>
+              <button class="add-to-cart-btn">🛒 Add to Cart</button>
+            </div>
+            <div class="rate-comment">
+              <input type="number" min="1" max="5" placeholder="Rate this dish (1-5)">
+              <textarea rows="2" placeholder="Share your experience

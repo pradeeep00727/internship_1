@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Energetic Mood - Dine Flow</title>
+  <style>
+    body {
+      background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+      font-family: 'Segoe UI', sans-serif;
+      color: #2c3e50;
+      margin: 0;
+      padding: 0;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    header {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+      padding: 25px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      animation: pulse 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes pulse {
+      from { box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+      to { box-shadow: 0 8px 25px rgba(0,0,0,0.25); }
+    }
+    
+    header h1 {
+      margin: 0;
+      font-size: 2.8rem;
+      color: white;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+      animation: bounce 2s ease-in-out infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+    
+    .back-btn {
+      position: absolute;
+      top: 25px;
+      left: 25px;
+      text-decoration: none;
+      color: #fff;
+      background: #e55039;
+      padding: 10px 15px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+    .back-btn:hover {
+      background: #c44569;
+      transform: translateY(-3px) scale(1.05);
+    }
+    
+    .energy-message {
+      background: rgba(255, 255, 255, 0.95);
+      margin: 25px 40px;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      border: 3px solid #ff6b6b;
+    }
+    .energy-message h3 {
+      color: #e55039;
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+    
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 40px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding: 25px;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 3px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 107, 107, 0.1), transparent);
+      transform: rotate(45deg);
+      transition: all 0.6s ease;
+      opacity: 0;
+    }
+    
+    .card:hover::before {
+      opacity: 1;
+      transform: rotate(45deg) translate(50%, 50%);
+    }
+    
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      border-color: #ff6b6b;
+    }
+    .card img {
+      max-width: 100%;
+      height: 220px;
+      border-radius: 20px;
+      object-fit: cover;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+    .card:hover img {
+      transform: scale(1.05);
+    }
+    .card h2 {
+      margin: 15px 0 10px;
+      font-size: 1.4rem;
+      color: #2c3e50;
+      font-weight: bold;
+    }
+    .price {
+      color: #e55039;
+      font-weight: bold;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+    .rating {
+      margin-bottom: 15px;
+    }
+    .rating span {
+      font-size: 1.4rem;
+      color: #ddd;
+      transition: all 0.3s ease;
+      margin: 0 2px;
+    }
+    .rating .filled {
+      color: #f39c12;
+    }
+    .rating:hover span {
+      transform: scale(1.1);
+    }
+    .likes {
+      margin: 15px 0;
+      font-size: 1.2rem;
+    }
+    .like-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: #e55039;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+    .like-btn:hover:not(.liked) {
+      transform: scale(1.2);
+      color: #ff6b6b;
+    }
+    .like-btn.liked {
+      color: #27ae60;
+      cursor: default;
+      opacity: 0.7;
+    }
+    .like-btn.liked:hover {
+      transform: none;
+    }
+    .comments {
+      margin-top: 20px;
+    }
+    .comments input {
+      width: 85%;
+      padding: 12px;
+      margin-top: 12px;
+      border: 3px solid #ff6b6b;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .comments input:focus {
+      outline: none;
+      border-color: #e55039;
+      box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+    }
+    .comments button {
+      margin-top: 10px;
+      background: linear-gradient(135deg, #ff6b6b 0%, #e55039 100%);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+    .comments button:hover {
+      background: linear-gradient(135deg, #e55039 0%, #c44569 100%);
+      transform: translateY(-3px);
+    }
+    .comment-list {
+      margin-top: 15px;
+      text-align: left;
+    }
+    .comment-item {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+      padding: 10px 15px;
+      margin: 8px 0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      border-left: 4px solid #ff6b6b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚡ High Energy Power Foods!</h1>
+    <a href="#" class="back-btn">← Back</a>
+  </header>
+
+  <div class="energy-message">
+    <h3>Fuel Your Energy! 🔥</h3>
+    <p>Get ready to boost your energy with these power-packed dishes! Perfect for when you need that extra kick to power through your day.</p>
+  </div>
+
+  <div class="dish-grid" id="dishGrid">
+    <!-- Dishes will be loaded here by JavaScript -->
+  </div>
+
+  <script>
+    // Sample dish data for energetic mood
+    const energeticDishes = [
+      { name: "Protein Power Bowl", price: 180, rating: 5, likes: 42, image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop" },
+      { name: "Green Energy Smoothie", price: 120, rating: 4, likes: 38, image: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=400&h=300&fit=crop" },
+      { name: "Quinoa Power Salad", price: 160, rating: 4, likes: 29, image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop" },
+      { name: "Energy Boost Wrap", price: 140, rating: 5, likes: 35, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop" },
+      { name: "Acai Berry Bowl", price: 150, rating: 4, likes: 31, image: "https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=400&h=300&fit=crop" },
+      { name: "Spicy Chicken Stir Fry", price: 200, rating: 5, likes: 45, image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop" },
+      { name: "Matcha Energy Latte", price: 90, rating: 4, likes: 28, image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=400&h=300&fit=crop" },
+      { name: "Overnight Oats Power", price: 110, rating: 4, likes: 33, image: "https://images.unsplash.com/photo-1525385133512-2f3bdd039054?w=400&h=300&fit=crop" },
+      { name: "Energizing Veggie Curry", price: 170, rating: 5, likes: 40, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop" },
+      { name: "Power Protein Pancakes", price: 130, rating: 4, likes: 26, image: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=400&h=300&fit=crop" },
+      { name: "Energizing Chia Pudding", price: 100, rating: 4, likes: 22, image: "https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=400&h=300&fit=crop" },
+      { name: "High Energy Trail Mix", price: 80, rating: 4, likes: 19, image: "https://images.unsplash.com/photo-1599909505730-6eee4684fcd4?w=400&h=300&fit=crop" },
+      { name: "Spicy Tofu Bowl", price: 150, rating: 4, likes: 27, image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop" },
+      { name: "Energy Boost Granola", price: 95, rating: 4, likes: 24, image: "https://images.unsplash.com/photo-1525385133512-2f3bdd039054?w=400&h=300&fit=crop" },
+      { name: "Power Green Juice", price: 115, rating: 5, likes: 37, image: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=400&h=300&fit=crop" }
+    ];
+
+    // Store comments for each dish
+    const comments = {};
+    
+    // Track which dishes have been liked (using array to store dish indices)
+    const likedDishes = [];
+
+    function createStarRating(rating) {
+      let stars = '';
+      for (let i = 1; i <= 5; i++) {
+        if (i <= rating) {
+          stars += '<span class="filled">★</span>';
+        } else {
+          stars += '<span>★</span>';
+        }
+      }
+      return stars;
+    }
+
+    function createDishCard(dish, index) {
+      return `
+        <div class="card">
+          <img src="${dish.image}" alt="${dish.name}">
+          <h2>${dish.name}</h2>
+          <p class="price">₹${dish.price}</p>
+          <div class="rating">
+            ${createStarRating(dish.rating)}
+          </div>
+          <div class="likes">
+            <button class="like-btn" id="like-btn-${index}" onclick="likeDish(${index})">⚡ <span id="likes-${index}">${dish.likes}</span></button>
+          </div>
+          
+          <div class="comments">
+            <input type="text" id="comment-input-${index}" placeholder="Share your energy boost experience!" onkeypress="if(event.key==='Enter') addComment(${index})">
+            <button onclick="addComment(${index})">Energize!</button>
+            
+            <div class="comment-list" id="comments-${index}">
+              <!-- Comments will appear here -->
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function likeDish(index) {
+      // Check if this dish has already been liked
+      if (likedDishes.includes(index)) {
+        // Show a message or do nothing since it's already liked
+        return;
+      }
+      
+      // Add to liked dishes array
+      likedDishes.push(index);
+      
+      // Increase the like count
+      energeticDishes[index].likes++;
+      document.getElementById(`likes-${index}`).textContent = energeticDishes[index].likes;
+      
+      // Update button appearance to show it's been liked
+      const likeBtn = document.getElementById(`like-btn-${index}`);
+      likeBtn.classList.add('liked');
+      likeBtn.innerHTML = `✅ <span id="likes-${index}">${energeticDishes[index].likes}</span>`;
+      
+      // Optional: Show a brief success message
+      showLikeMessage(index);
+    }
+
+    function showLikeMessage(index) {
+      const card = document.getElementById(`like-btn-${index}`).closest('.card');
+      const message = document.createElement('div');
+      message.style.cssText = `
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #27ae60;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.8rem;
+        z-index: 1000;
+      `;
+      message.textContent = 'Liked! ⚡';
+      card.style.position = 'relative';
+      card.appendChild(message);
+      
+      // Remove message after 2 seconds
+      setTimeout(() => {
+        if (message.parentNode) {
+          message.parentNode.removeChild(message);
+        }
+      }, 2000);
+    }
+
+    function addComment(index) {
+      const input = document.getElementById(`comment-input-${index}`);
+      const comment = input.value.trim();
+      
+      if (comment) {
+        if (!comments[index]) {
+          comments[index] = [];
+        }
+        comments[index].push(comment);
+        
+        const commentList = document.getElementById(`comments-${index}`);
+        const commentDiv = document.createElement('div');
+        commentDiv.className = 'comment-item';
+        commentDiv.textContent = comment;
+        commentList.appendChild(commentDiv);
+        
+        input.value = '';
+      }
+    }
+
+    // Load dishes on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      const dishGrid = document.getElementById('dishGrid');
+      energeticDishes.forEach((dish, index) => {
+        dishGrid.innerHTML += createDishCard(dish, index);
+      });
+    });
+  </script>
+</body>
+</html>

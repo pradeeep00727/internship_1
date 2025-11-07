@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dine Flow - Top Dining Options in Chennai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* Floating particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* DateTime display */
+        .datetime {
+            position: fixed;
+            top: 90px;
+            right: 15px;
+            font-size: 14px;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 8px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-weight: 500;
+            z-index: 10000;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            padding-top: 100px;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        /* Main Content */
+        .content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Restaurant Category Section */
+        .category-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            animation: slideIn 0.8s ease-out both;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .restaurants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .restaurant-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .restaurant-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .restaurant-card:hover::before {
+            left: 100%;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .restaurant-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .restaurant-description {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .restaurant-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #4fd1c7;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .restaurant-link:hover {
+            color: #7ee3f3;
+            transform: translateX(5px);
+        }
+
+        /* Special sections */
+        .video-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .video-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .video-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+        }
+
+        .quote-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            border-left: 4px solid #4fd1c7;
+        }
+
+        /* Feedback Section */
+        .feedback-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .feedback-title {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .feedback-textarea {
+            width: 100%;
+            max-width: 600px;
+            height: 100px;
+            padding: 1rem;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            resize: vertical;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 1rem;
+        }
+
+        .feedback-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .feedback-btn {
+            background: linear-gradient(135deg, #4fd1c7, #36a2eb);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(79, 209, 199, 0.3);
+        }
+
+        .feedback-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(79, 209, 199, 0.4);
+        }
+
+        /* Back to top */
+        .back-to-top {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .back-to-top a {
+            color: #4fd1c7;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top a:hover {
+            color: #7ee3f3;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-note {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content {
+                padding: 0 1rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+            
+            .restaurants-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-section {
+                margin: 1rem 0;
+                padding: 1.5rem;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <div class="nav-container">
+        <nav class="nav">
+            <a href="/" class="logo">Dine Flow</a>
+            <ul class="nav-links">
+                <li><a href="/menu">Menu</a></li>
+                <li><a href="/reservation">Reservation</a></li>
+                <li><a href="/community">Community</a></li>
+                <li><a href="/top-dishes">Top Dishes</a></li>
+                <li><a href="/offers">Offers</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- DateTime display -->
+    <div class="datetime" id="datetime"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+        <div class="hero-content">
+            <h1 class="hero-title">🍽 Chennai's Finest</h1>
+            <p class="hero-subtitle">Explore the city's best restaurants and cafés</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- South Indian & Vegetarian -->
+        <section class="category-section">
+            <h2 class="category-title">🍛 South Indian & Vegetarian</h2>
+            <div class="restaurants-grid">
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Saravana Bhavan</div>
+                    <div class="restaurant-description">Famous for authentic South Indian meals with traditional flavors that have made it a global brand.</div>
+                    <a href="https://en.wikipedia.org/wiki/Hotel_Saravana_Bhavan" class="restaurant-link">Learn More →</a>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Murugan Idli Shop</div>
+                    <div class="restaurant-description">Popular for soft idlis and chutneys, a local favorite for breakfast and evening snacks.</div>
+                    <a href="https://www.zomato.com/chennai/murugan-idli-shop-t-nagar" class="restaurant-link">View on Zomato →</a>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Mathura - Egmore</div>
+                    <div class="restaurant-description">Classic vegetarian dining experience with time-tested recipes and warm hospitality.</div>
+                    <a href="https://www.tripadvisor.in/Restaurant_Review-g304556-d1206890-Reviews-Mathura-Chennai_Madras_Chennai_District_Tamil_Nadu.html" class="restaurant-link">TripAdvisor →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chettinad & Non-Veg -->
+        <section class="category-section">
+            <h2 class="category-title">🍗 Chettinad & Non-Veg</h2>
+            <div class="restaurants-grid">
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Ponnusamy Hotel</div>
+                    <div class="restaurant-description">Legendary Chettinad cuisine with authentic spices and traditional cooking methods.</div>
+                    <a href="https://www.ponnusamyhotel.com" class="restaurant-link">Official Site →</a>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Karaikudi Restaurant</div>
+                    <div class="restaurant-description">Authentic spicy Chettinad dishes that bring the flavors of rural Tamil Nadu to the city.</div>
+                    <a href="https://www.zomato.com/chennai/karaikudi-t-nagar" class="restaurant-link">View on Zomato →</a>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Anjappar</div>
+                    <div class="restaurant-description">Well-known Chettinad chain famous for its fiery curries and traditional preparations.</div>
+                    <a href="https://en.wikipedia.org/wiki/Anjappar_Chettinad_Restaurant" class="restaurant-link">Learn More →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fine Dining & Global Cuisine -->
+        <section class="category-section">
+            <h2 class="category-title">🍽 Fine Dining & Global Cuisine</h2>
+            <div class="restaurants-grid">
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Southern Spice - Taj Coromandel</div>
+                    <div class="restaurant-description">Luxurious South Indian fine dining with elegant ambiance and expertly crafted dishes.</div>
+                    <a href="https://www.tajhotels.com/en-in/taj/taj-coromandel-chennai/restaurants/southern-spice/" class="restaurant-link">Official Site →</a>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Ottimo - ITC Grand Chola</div>
+                    <div class="restaurant-description">Italian fine dining experience with authentic flavors and sophisticated presentation.</div>
+                    <a href="https://www.itchotels.com/in/en/itcgrandchola-chennai/dining/ottimo" class="restaurant-link">Official Site →</a>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-name">KoKoMMo - InterContinental</div>
+                    <div class="restaurant-description">Beachside global cuisine with stunning views and international culinary excellence.</div>
+                    <a href="https://www.ihg.com/intercontinental/hotels/gb/en/chennai/maaic/hoteldetail/dining" class="restaurant-link">Official Site →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cafés & Desserts -->
+        <section class="category-section">
+            <h2 class="category-title">🍰 Cafés & Desserts</h2>
+            <div class="restaurants-grid">
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Amadora Gourmet Ice Cream</div>
+                    <div class="restaurant-description">Famous for artisanal ice creams with unique flavors and premium quality ingredients.</div>
+                    <a href="https://www.zomato.com/chennai/amadora-nungambakkam" class="restaurant-link">View on Zomato →</a>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Writer's Cafe</div>
+                    <div class="restaurant-description">Cozy café supporting social causes with great coffee and a cause-driven mission.</div>
+                    <a href="https://www.zomato.com/chennai/writers-cafe-gopalapuram" class="restaurant-link">View on Zomato →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rooftop & Ambiance Dining -->
+        <section class="category-section">
+            <h2 class="category-title">🌆 Rooftop & Ambiance Dining</h2>
+            <div class="restaurants-grid">
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Above Sea Level - The Raintree</div>
+                    <div class="restaurant-description">Rooftop seafood and grill with panoramic city views and fresh coastal flavors.</div>
+                    <a href="https://raintreehotels.com/st-marys-road/dining/above-sea-level" class="restaurant-link">Official Site →</a>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Q Bar - Hilton</div>
+                    <div class="restaurant-description">Rooftop lounge with stunning city views and premium cocktails and cuisine.</div>
+                    <a href="https://www.hilton.com/en/hotels/maahihi-hilton-chennai/dining/" class="restaurant-link">Official Site →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Budget-Friendly & Best Local Food -->
+        <section class="category-section">
+            <h2 class="category-title">💸 Budget-Friendly & Best Local Food</h2>
+            <div class="restaurants-grid">
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Ratna Cafe</div>
+                    <div class="restaurant-description">Legendary for sambar idli, budget-friendly and loved by locals for authentic taste.</div>
+                    <a href="https://www.zomato.com/chennai/ratna-cafe-triplicane" class="restaurant-link">View on Zomato →</a>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Rayar's Mess</div>
+                    <div class="restaurant-description">Simple yet iconic tiffin spot, extremely affordable with traditional preparation methods.</div>
+                    <a href="https://www.tripadvisor.in/Restaurant_Review-g304556-d4355860-Reviews-Rayar_s_Mess-Chennai_Madras_Chennai_District_Tamil_Nadu.html" class="restaurant-link">TripAdvisor →</a>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Kaiyendhi Bhavans</div>
+                    <div class="restaurant-description">Popular night-time street stalls for dosas and parottas, cheap and super tasty street food.</div>
+                    <a href="https://www.thehindu.com/life-and-style/food/street-food-chennai/article19494352.ece" class="restaurant-link">The Hindu →</a>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Velu Military Hotel</div>
+                    <div class="restaurant-description">Affordable, authentic non-veg meals loved by locals for generous portions and taste.</div>
+                    <a href="https://www.swiggy.com/search?query=Hotel+Velu+Military" class="restaurant-link">Order on Swiggy →</a>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-name">Buhari</div>
+                    <div class="restaurant-description">Famous for biryanis, budget-friendly and delicious with a legacy of flavors.</div>
+                    <a href="https://www.swiggy.com/search?query=Buhari" class="restaurant-link">Order on Swiggy →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h2 class="category-title">🎥 Watch Chennai's Food Scene</h2>
+            <a href="https://www.youtube.com/watch?v=PhApB_Cb3hw" class="video-link">
+                ▶ Best Food in Chennai – Watch Now
+            </a>
+        </section>
+
+        <!-- Quote Section -->
+        <section class="quote-section">
+            "The perfect guide for a foodie weekend in Chennai!"
+        </section>
+
+        <!-- Feedback Section -->
+        <section class="feedback-section">
+            <h2 class="feedback-title">💬 We value your feedback!</h2>
+            <textarea class="feedback-textarea" placeholder="Write your feedback here..."></textarea><br>
+            <button class="feedback-btn" onclick="showFeedbackAlert()">Submit Feedback</button>
+        </section>
+
+        <!-- Back to Top -->
+        <div class="back-to-top">
+            <a href="#top">⬆ Back to Top</a>
+        </div>
+
+        <!-- Footer Note -->
+        <div class="footer-note">
+            Created with 💜 for food lovers in Chennai.
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Dine Flow Chennai Guide | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Update date time
+        function updateDateTime() {
+            const now = new Date();
+            const options = {
+                year: 'numeric', month: 'short', day: 'numeric',
+                hour: '2-digit', minute: '2-digit', second: '2-digit'
+            };
+            document.getElementById('datetime').innerText = now.toLocaleString('en-US', options);
+        }
+
+        // Feedback alert
+        function showFeedbackAlert() {
+            alert('Thank you for your feedback! We appreciate your input.');
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize
+        createParticles();
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+        // Add parallax effect to hero content
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>

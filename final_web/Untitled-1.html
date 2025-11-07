@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu - Dine Flow</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f3e8ff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      color: #5b21b6;
+      text-align: center;
+    }
+
+    .dish-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .dish-card {
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(91, 33, 182, 0.2);
+      overflow: hidden;
+      padding: 15px;
+      transition: transform 0.2s;
+    }
+
+    .dish-card:hover {
+      transform: scale(1.03);
+    }
+
+    .dish-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .dish-info {
+      margin-top: 10px;
+    }
+
+    .dish-info h3 {
+      margin: 5px 0;
+      color: #4c1d95;
+    }
+
+    .price {
+      color: #7e22ce;
+      font-weight: bold;
+    }
+
+    .like-btn {
+      background: #a855f7;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .like-btn:hover {
+      background: #9333ea;
+    }
+
+    .rate-comment {
+      margin-top: 10px;
+    }
+
+    .rate-comment input[type="number"],
+    .rate-comment textarea {
+      width: 100%;
+      padding: 5px;
+      margin-top: 6px;
+      border-radius: 5px;
+      border: 1px solid #c4b5fd;
+    }
+
+    .rate-comment button {
+      margin-top: 10px;
+      background: #7c3aed;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .rate-comment button:hover {
+      background: #6d28d9;
+    }
+
+    .section-title {
+      margin-top: 40px;
+      color: #6b21a8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍽️ Dine Flow Menu</h1>
+
+  <h2 class="section-title">🔥 Trending Dish</h2>
+  <div class="dish-container">
+    <div class="dish-card">
+      <img src="https://source.unsplash.com/400x300/?butter-chicken" alt="Trending Dish">
+      <div class="dish-info">
+        <h3>Butter Chicken</h3>
+        <p class="price">₹250</p>
+        <p>Rating: 4.8</p>
+        <button class="like-btn">❤️ Like</button>
+        <div class="rate-comment">
+          <input type="number" min="1" max="5" placeholder="Your Rating (1-5)">
+          <textarea rows="2" placeholder="Add a comment..."></textarea>
+          <button>Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">🍴 Other Dishes</h2>
+  <div class="dish-container">
+    <div class="dish-card">
+      <img src="https://source.unsplash.com/400x300/?paneer-tikka" alt="Paneer Tikka">
+      <div class="dish-info">
+        <h3>Paneer Tikka</h3>
+        <p class="price">₹180</p>
+        <p>Rating: 4.6</p>
+        <button class="like-btn">❤️ Like</button>
+        <div class="rate-comment">
+          <input type="number" min="1" max="5" placeholder="Your Rating (1-5)">
+          <textarea rows="2" placeholder="Add a comment..."></textarea>
+          <button>Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card">
+      <img src="https://source.unsplash.com/400x300/?biryani" alt="Veg Biryani">
+      <div class="dish-info">
+        <h3>Veg Biryani</h3>
+        <p class="price">₹160</p>
+        <p>Rating: 4.3</p>
+        <button class="like-btn">❤️ Like</button>
+        <div class="rate-comment">
+          <input type="number" min="1" max="5" placeholder="Your Rating (1-5)">
+          <textarea rows="2" placeholder="Add a comment..."></textarea>
+          <button>Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card">
+      <img src="https://source.unsplash.com/400x300/?ice-cream" alt="Vanilla Ice Cream">
+      <div class="dish-info">
+        <h3>Vanilla Ice Cream</h3>
+        <p class="price">₹90</p>
+        <p>Rating: 4.1</p>
+        <button class="like-btn">❤️ Like</button>
+        <div class="rate-comment">
+          <input type="number" min="1" max="5" placeholder="Your Rating (1-5)">
+          <textarea rows="2" placeholder="Add a comment..."></textarea>
+          <button>Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

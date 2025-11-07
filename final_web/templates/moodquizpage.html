@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mood Quiz - Dine Flow</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .quiz-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      width: 90%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .quiz-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+    
+    .quiz-header {
+      margin-bottom: 30px;
+    }
+    
+    .quiz-header h1 {
+      font-size: 2.5rem;
+      color: #4a5568;
+      margin-bottom: 10px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .quiz-header p {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+    
+    .progress-bar {
+      background: #e2e8f0;
+      height: 8px;
+      border-radius: 4px;
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      width: 0%;
+      transition: width 0.3s ease;
+      border-radius: 4px;
+    }
+    
+    .question-container {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .question-container.active {
+      display: block;
+    }
+    
+    .question-number {
+      font-size: 1rem;
+      color: #764ba2;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    
+    .question-text {
+      font-size: 1.3rem;
+      color: #2d3748;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+    
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .option {
+      background: #f7fafc;
+      border: 2px solid #e2e8f0;
+      padding: 15px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      text-align: left;
+      position: relative;
+    }
+    
+    .option:hover {
+      background: #edf2f7;
+      border-color: #667eea;
+      transform: translateY(-2px);
+    }
+    
+    .option.selected {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border-color: #667eea;
+    }
+    
+    .next-btn {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: all 0.3s ease;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    
+    .next-btn:enabled {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .next-btn:hover:enabled {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+    
+    .result-container {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .result-container.active {
+      display: block;
+    }
+    
+    .mood-result {
+      text-align: center;
+      padding: 30px;
+    }
+    
+    .mood-emoji {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    
+    .mood-title {
+      font-size: 2.5rem;
+      color: #4a5568;
+      margin-bottom: 15px;
+    }
+    
+    .mood-description {
+      font-size: 1.2rem;
+      color: #666;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+    
+    .redirect-btn {
+      background: linear-gradient(135deg, #48bb78, #38a169);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 10px;
+    }
+    
+    .redirect-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(72, 187, 120, 0.3);
+    }
+    
+    .back-btn {
+      background: #718096;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      transition: all 0.3s ease;
+    }
+    
+    .back-btn:hover {
+      background: #4a5568;
+      transform: translateY(-2px);
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @media (max-width: 768px) {
+      .quiz-container {
+        padding: 30px 20px;
+        margin: 20px;
+      }
+      
+      .quiz-header h1 {
+        font-size: 2rem;
+      }
+      
+      .options {
+        gap: 12px;
+      }
+      
+      .option {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    
+    <div class="quiz-header">
+      <h1>🔮 Mood Quiz</h1>
+      <p>Let us guess your current mood with a few simple questions!</p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Question 1 -->
+    <div class="question-container active" id="question1">
+      <div class="question-number">Question 1 of 5</div>
+      <div class="question-text">How are you feeling about today?</div>
+      <div class="options">
+        <div class="option" data-mood="happy" onclick="selectOption(this)">
+          😊 Excited and optimistic about what's ahead
+        </div>
+        <div class="option" data-mood="sad" onclick="selectOption(this)">
+          😔 A bit down or disappointed
+        </div>
+        <div class="option" data-mood="energetic" onclick="selectOption(this)">
+          ⚡ Full of energy and ready to take on challenges
+        </div>
+        <div class="option" data-mood="relaxed" onclick="selectOption(this)">
+          😌 Calm and peaceful, taking things slow
+        </div>
+      </div>
+      <button class="next-btn" onclick="nextQuestion()" disabled>Next Question</button>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question-container" id="question2">
+      <div class="question-number">Question 2 of 5</div>
+      <div class="question-text">What kind of activity sounds appealing right now?</div>
+      <div class="options">
+        <div class="option" data-mood="happy" onclick="selectOption(this)">
+          🎉 Celebrating with friends or family
+        </div>
+        <div class="option" data-mood="sad" onclick="selectOption(this)">
+          🛋️ Staying in and watching comfort movies
+        </div>
+        <div class="option" data-mood="energetic" onclick="selectOption(this)">
+          🏃 Going for a run or hitting the gym
+        </div>
+        <div class="option" data-mood="relaxed" onclick="selectOption(this)">
+          🧘 Meditation or reading a good book
+        </div>
+      </div>
+      <button class="next-btn" onclick="nextQuestion()" disabled>Next Question</button>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question-container" id="question3">
+      <div class="question-number">Question 3 of 5</div>
+      <div class="question-text">How would you describe your energy level?</div>
+      <div class="options">
+        <div class="option" data-mood="happy" onclick="selectOption(this)">
+          ✨ Bright and cheerful, ready to spread joy
+        </div>
+        <div class="option" data-mood="sad" onclick="selectOption(this)">
+          😴 Low energy, feeling a bit drained
+        </div>
+        <div class="option" data-mood="energetic" onclick="selectOption(this)">
+          🚀 High energy, can't sit still
+        </div>
+        <div class="option" data-mood="relaxed" onclick="selectOption(this)">
+          🌿 Steady and balanced, feeling centered
+        </div>
+      </div>
+      <button class="next-btn" onclick="nextQuestion()" disabled>Next Question</button>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question-container" id="question4">
+      <div class="question-number">Question 4 of 5</div>
+      <div class="question-text">What type of music matches your current vibe?</div>
+      <div class="options">
+        <div class="option" data-mood="happy" onclick="selectOption(this)">
+          🎵 Upbeat pop or feel-good classics
+        </div>
+        <div class="option" data-mood="sad" onclick="selectOption(this)">
+          🎭 Slow ballads or emotional songs
+        </div>
+        <div class="option" data-mood="energetic" onclick="selectOption(this)">
+          🎸 Rock, EDM, or high-tempo beats
+        </div>
+        <div class="option" data-mood="relaxed" onclick="selectOption(this)">
+          🎼 Classical, jazz, or ambient sounds
+        </div>
+      </div>
+      <button class="next-btn" onclick="nextQuestion()" disabled>Next Question</button>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question-container" id="question5">
+      <div class="question-number">Question 5 of 5</div>
+      <div class="question-text">If you could choose any setting right now, where would you be?</div>
+      <div class="options">
+        <div class="option" data-mood="happy" onclick="selectOption(this)">
+          🌟 At a lively party or social gathering
+        </div>
+        <div class="option" data-mood="sad" onclick="selectOption(this)">
+          🏠 In my cozy room with soft blankets
+        </div>
+        <div class="option" data-mood="energetic" onclick="selectOption(this)">
+          🏔️ Outdoors on an adventure or hike
+        </div>
+        <div class="option" data-mood="relaxed" onclick="selectOption(this)">
+          🌸 In a peaceful garden or by the ocean
+        </div>
+      </div>
+      <button class="next-btn" onclick="showResult()" disabled>See My Mood!</button>
+    </div>
+
+    <!-- Result Container -->
+    <div class="result-container" id="resultContainer">
+      <div class="mood-result">
+        <span class="mood-emoji" id="moodEmoji"></span>
+        <h2 class="mood-title" id="moodTitle"></h2>
+        <p class="mood-description" id="moodDescription"></p>
+        <button class="redirect-btn" onclick="redirectToMood()" id="redirectBtn">
+          Explore Food for This Mood
+        </button>
+        <button class="redirect-btn" onclick="retakeQuiz()" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+          Take Quiz Again
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentQuestion = 1;
+    let answers = [];
+    let selectedMood = '';
+
+    const moodData = {
+      happy: {
+        emoji: '😊',
+        title: 'Happy & Joyful',
+        description: 'You\'re radiating positivity and joy! You\'re in a great mood and ready to celebrate life with delicious, fun foods that match your cheerful energy.'
+      },
+      sad: {
+        emoji: '😔',
+        title: 'Seeking Comfort',
+        description: 'You\'re feeling a bit down and could use some comfort. Let us warm your heart with soul-soothing dishes that will bring you comfort and make you feel better.'
+      },
+      energetic: {
+        emoji: '⚡',
+        title: 'High Energy',
+        description: 'You\'re full of energy and ready to take on the world! You need nutritious, energizing foods that will fuel your active lifestyle and keep you going strong.'
+      },
+      relaxed: {
+        emoji: '😌',
+        title: 'Calm & Peaceful',
+        description: 'You\'re in a zen-like state, feeling peaceful and balanced. You\'ll enjoy light, calming dishes that complement your tranquil mood and help you stay centered.'
+      }
+    };
+
+    function selectOption(element) {
+      // Remove previous selection
+      element.parentElement.querySelectorAll('.option').forEach(opt => {
+        opt.classList.remove('selected');
+      });
+      
+      // Add selection to clicked option
+      element.classList.add('selected');
+      
+      // Store the mood data
+      selectedMood = element.getAttribute('data-mood');
+      
+      // Enable next button
+      const nextBtn = element.closest('.question-container').querySelector('.next-btn');
+      nextBtn.disabled = false;
+    }
+
+    function nextQuestion() {
+      // Store the answer
+      answers.push(selectedMood);
+      
+      // Hide current question
+      document.getElementById(`question${currentQuestion}`).classList.remove('active');
+      
+      // Show next question
+      currentQuestion++;
+      document.getElementById(`question${currentQuestion}`).classList.add('active');
+      
+      // Update progress bar
+      updateProgressBar();
+      
+      // Reset selection
+      selectedMood = '';
+    }
+
+    function updateProgressBar() {
+      const progress = (currentQuestion - 1) / 5 * 100;
+      document.getElementById('progressFill').style.width = progress + '%';
+    }
+
+    function showResult() {
+      // Store the final answer
+      answers.push(selectedMood);
+      
+      // Calculate the most frequent mood
+      const moodCount = {};
+      answers.forEach(mood => {
+        moodCount[mood] = (moodCount[mood] || 0) + 1;
+      });
+      
+      const finalMood = Object.keys(moodCount).reduce((a, b) => 
+        moodCount[a] > moodCount[b] ? a : b
+      );
+      
+      // Hide current question
+      document.getElementById(`question${currentQuestion}`).classList.remove('active');
+      
+      // Show result
+      document.getElementById('resultContainer').classList.add('active');
+      
+      // Update progress bar to 100%
+      document.getElementById('progressFill').style.width = '100%';
+      
+      // Display result
+      displayMoodResult(finalMood);
+    }
+
+    function displayMoodResult(mood) {
+      const data = moodData[mood];
+      document.getElementById('moodEmoji').textContent = data.emoji;
+      document.getElementById('moodTitle').textContent = data.title;
+      document.getElementById('moodDescription').textContent = data.description;
+      
+      // Store the result for redirection
+      window.detectedMood = mood;
+    }
+
+    function redirectToMood() {
+      // Redirect to the appropriate mood page
+      window.location.href = `/mood/${window.detectedMood}`;
+    }
+
+    function retakeQuiz() {
+      // Reset everything
+      currentQuestion = 1;
+      answers = [];
+      selectedMood = '';
+      
+      // Hide result and show first question
+      document.getElementById('resultContainer').classList.remove('active');
+      document.getElementById('question1').classList.add('active');
+      
+      // Reset progress bar
+      document.getElementById('progressFill').style.width = '0%';
+      
+      // Reset all selections
+      document.querySelectorAll('.option').forEach(opt => {
+        opt.classList.remove('selected');
+      });
+      
+      // Disable all next buttons
+      document.querySelectorAll('.next-btn').forEach(btn => {
+        btn.disabled = true;
+      });
+    }
+
+    function goBack() {
+      window.location.href = '/';
+    }
+
+    // Initialize progress bar
+    updateProgressBar();
+  </script>
+</body>
+</html>

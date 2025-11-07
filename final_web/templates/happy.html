@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Mood - Dine Flow</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+      font-family: 'Segoe UI', sans-serif;
+      color: #4a148c;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      animation: happyPulse 3s ease-in-out infinite alternate;
+    }
+    
+    @keyframes happyPulse {
+      from { box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+      to { box-shadow: 0 6px 30px rgba(255, 107, 157, 0.3); }
+    }
+    
+    header h1 {
+      margin: 0;
+      font-size: 2.8rem;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      animation: happyBounce 2s ease-in-out infinite;
+    }
+    
+    @keyframes happyBounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-8px); }
+      60% { transform: translateY(-4px); }
+    }
+    
+    .back-btn {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px 15px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    .happy-message {
+      background: rgba(255, 255, 255, 0.9);
+      margin: 30px 40px;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      border: 3px solid #ff6b9d;
+    }
+    .happy-message h3 {
+      color: #c44569;
+      margin-bottom: 15px;
+      font-size: 1.6rem;
+    }
+    .happy-message p {
+      line-height: 1.8;
+      color: #555;
+    }
+    
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      padding: 40px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      padding: 25px;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 2px solid transparent;
+    }
+    
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      border-color: #ff6b9d;
+    }
+    .card img {
+      max-width: 100%;
+      height: 220px;
+      border-radius: 20px;
+      object-fit: cover;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+    .card:hover img {
+      transform: scale(1.05);
+    }
+    .card h2 {
+      margin: 15px 0 10px;
+      font-size: 1.4rem;
+      color: #4a148c;
+      font-weight: 600;
+    }
+    .price {
+      color: #c44569;
+      font-weight: bold;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+    .rating {
+      margin-bottom: 15px;
+    }
+    .rating span {
+      font-size: 1.4rem;
+      color: #ddd;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 0 2px;
+    }
+    .rating span:hover {
+      transform: scale(1.2);
+    }
+    .rating .filled {
+      color: #ffd700;
+    }
+    .likes {
+      margin: 15px 0;
+      font-size: 1.2rem;
+    }
+    .like-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: #c44569;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+    .like-btn:hover {
+      transform: scale(1.1);
+      color: #ff6b9d;
+    }
+    .comments {
+      margin-top: 20px;
+    }
+    .comments input {
+      width: 85%;
+      padding: 12px;
+      margin-top: 12px;
+      border: 2px solid #ff6b9d;
+      border-radius: 15px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .comments input:focus {
+      outline: none;
+      border-color: #c44569;
+      box-shadow: 0 0 10px rgba(255, 107, 157, 0.3);
+    }
+    .comments button {
+      margin-top: 10px;
+      background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+    .comments button:hover {
+      background: linear-gradient(135deg, #c44569 0%, #ff6b9d 100%);
+      transform: translateY(-2px);
+    }
+    .comment-list {
+      margin-top: 15px;
+      text-align: left;
+    }
+    .comment-item {
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe8f0 100%);
+      padding: 10px 15px;
+      margin: 8px 0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      border-left: 4px solid #ff6b9d;
+      color: #555;
+    }
+    
+    .floating-hearts {
+      position: fixed;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .heart {
+      position: absolute;
+      font-size: 2rem;
+      color: rgba(255, 107, 157, 0.1);
+      animation: floatHeart 8s ease-in-out infinite;
+    }
+    
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts">
+    <div class="heart" style="top: 10%; left: 10%; animation-delay: 0s;">💖</div>
+    <div class="heart" style="top: 20%; right: 15%; animation-delay: 2s;">😊</div>
+    <div class="heart" style="top: 60%; left: 20%; animation-delay: 4s;">🌈</div>
+    <div class="heart" style="top: 80%; right: 10%; animation-delay: 6s;">✨</div>
+  </div>
+
+  <header>
+    <h1>😊 Joyful Delights Menu</h1>
+    <a href="#" class="back-btn">← Back</a>
+  </header>
+
+  <div class="happy-message">
+    <h3>Spread the Joy with Every Bite! 🌈</h3>
+    <p>These delightful dishes are crafted to bring smiles and happiness to your day. Each colorful creation is designed to lift your spirits and make you feel amazing!</p>
+  </div>
+
+  <div class="dish-grid" id="dishGrid">
+    <!-- Dishes will be loaded here by JavaScript -->
+  </div>
+
+  <script>
+    // Sample dish data for happy mood
+    const happyDishes = [
+      { name: "Rainbow Cake Slice", price: 150, rating: 5, likes: 67, image: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=400&h=300&fit=crop" },
+      { name: "Strawberry Pancakes", price: 120, rating: 4, likes: 54, image: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=400&h=300&fit=crop" },
+      { name: "Chocolate Chip Cookies", price: 80, rating: 5, likes: 89, image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&h=300&fit=crop" },
+      { name: "Colorful Macarons", price: 200, rating: 5, likes: 76, image: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=400&h=300&fit=crop" },
+      { name: "Vanilla Ice Cream Sundae", price: 110, rating: 4, likes: 45, image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop" },
+      { name: "Fruit Tart", price: 140, rating: 4, likes: 38, image: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=400&h=300&fit=crop" },
+      { name: "Chocolate Brownie", price: 100, rating: 5, likes: 92, image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&h=300&fit=crop" },
+      { name: "Banana Split", price: 130, rating: 4, likes: 41, image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop" },
+      { name: "Cupcake Trio", price: 90, rating: 4, likes: 52, image: "https://images.unsplash.com/photo-1587668178277-295251f900ce?w=400&h=300&fit=crop" },
+      { name: "Cheesecake Slice", price: 160, rating: 5, likes: 78, image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&h=300&fit=crop" },
+      { name: "Donut Delight", price: 70, rating: 4, likes: 35, image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop" },
+      { name: "Milkshake Magic", price: 95, rating: 4, likes: 47, image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&h=300&fit=crop" },
+      { name: "Cotton Candy Cloud", price: 60, rating: 3, likes: 29, image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop" },
+      { name: "Waffle Wonder", price: 115, rating: 4, likes: 43, image: "https://images.unsplash.com/photo-1562376552-0d160bee7d0b?w=400&h=300&fit=crop" },
+      { name: "Candy Bar Parfait", price: 85, rating: 4, likes: 36, image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop" },
+      { name: "Happy Smoothie Bowl", price: 125, rating: 4, likes: 51, image: "https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=400&h=300&fit=crop" },
+      { name: "Jelly Bean Surprise", price: 75, rating: 3, likes: 28, image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop" },
+      { name: "Caramel Apple Tart", price: 135, rating: 4, likes: 44, image: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=400&h=300&fit=crop" },
+      { name: "Lemon Meringue Pie", price: 145, rating: 4, likes: 39, image: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=400&h=300&fit=crop" },
+      { name: "Smile Cookie", price: 50, rating: 4, likes: 33, image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&h=300&fit=crop" }
+    ];
+
+    // Store comments for each dish
+    const comments = {};
+
+    function createStarRating(rating, dishIndex) {
+      let stars = '';
+      for (let i = 1; i <= 5; i++) {
+        const filled = i <= rating ? 'filled' : '';
+        stars += `<span class="${filled}" onclick="setRating(${dishIndex}, ${i})" data-rating="${i}">★</span>`;
+      }
+      return stars;
+    }
+
+    function setRating(dishIndex, rating) {
+      happyDishes[dishIndex].rating = rating;
+      const ratingContainer = document.querySelector(`#dish-${dishIndex} .rating`);
+      ratingContainer.innerHTML = createStarRating(rating, dishIndex);
+    }
+
+    function createDishCard(dish, index) {
+      return `
+        <div class="card" id="dish-${index}">
+          <img src="${dish.image}" alt="${dish.name}">
+          <h2>${dish.name}</h2>
+          <p class="price">₹${dish.price}</p>
+          <div class="rating">
+            ${createStarRating(dish.rating, index)}
+          </div>
+          <div class="likes">
+            <button class="like-btn" onclick="likeDish(${index})">💖 <span id="likes-${index}">${dish.likes}</span></button>
+          </div>
+          
+          <div class="comments">
+            <input type="text" id="comment-input-${index}" placeholder="Share your happy thoughts..." onkeypress="if(event.key==='Enter') addComment(${index})">
+            <button onclick="addComment(${index})">Spread Joy!</button>
+            
+            <div class="comment-list" id="comments-${index}">
+              <!-- Comments will appear here -->
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function likeDish(index) {
+      happyDishes[index].likes++;
+      document.getElementById(`likes-${index}`).textContent = happyDishes[index].likes;
+      
+      // Add a fun animation effect
+      const likeBtn = document.querySelector(`#dish-${index} .like-btn`);
+      likeBtn.style.transform = 'scale(1.3)';
+      setTimeout(() => {
+        likeBtn.style.transform = 'scale(1)';
+      }, 200);
+    }
+
+    function addComment(index) {
+      const input = document.getElementById(`comment-input-${index}`);
+      const comment = input.value.trim();
+      
+      if (comment) {
+        if (!comments[index]) {
+          comments[index] = [];
+        }
+        comments[index].push(comment);
+        
+        const commentList = document.getElementById(`comments-${index}`);
+        const commentDiv = document.createElement('div');
+        commentDiv.className = 'comment-item';
+        commentDiv.textContent = comment;
+        commentList.appendChild(commentDiv);
+        
+        input.value = '';
+        
+        // Add animation to new comment
+        commentDiv.style.opacity = '0';
+        commentDiv.style.transform = 'translateY(-10px)';
+        setTimeout(() => {
+          commentDiv.style.transition = 'all 0.3s ease';
+          commentDiv.style.opacity = '1';
+          commentDiv.style.transform = 'translateY(0)';
+        }, 100);
+      }
+    }
+
+    // Load dishes on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      const dishGrid = document.getElementById('dishGrid');
+      happyDishes.forEach((dish, index) => {
+        dishGrid.innerHTML += createDishCard(dish, index);
+      });
+    });
+  </script>
+</body>
+</html>

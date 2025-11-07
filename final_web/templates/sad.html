@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sad Mood - Dine Flow</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1565c0;
+      min-height: 100vh;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #42a5f5 0%, #2196f3 100%);
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      text-decoration: none;
+      color: #fff;
+      background: #1976d2;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .back-btn:hover {
+      background: #1565c0;
+      transform: translateY(-2px);
+    }
+    
+    .comfort-message {
+      background: rgba(255, 255, 255, 0.9);
+      margin: 20px 40px;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .comfort-message h3 {
+      color: #1976d2;
+      margin-bottom: 10px;
+    }
+    
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      padding: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      overflow: hidden;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+      border-color: #64b5f6;
+    }
+    
+    .card img {
+      width: 100%;
+      height: 200px;
+      border-radius: 15px;
+      object-fit: cover;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease;
+    }
+    
+    .card:hover img {
+      transform: scale(1.05);
+    }
+    
+    .card h2 {
+      margin: 10px 0 5px;
+      font-size: 1.3rem;
+      color: #0d47a1;
+    }
+    
+    .price {
+      color: #1976d2;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+    
+    .rating {
+      margin: 10px 0;
+    }
+    
+    .rating-stars {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      margin-bottom: 5px;
+    }
+    
+    .star {
+      font-size: 1.5rem;
+      color: #e0e0e0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .star:hover,
+    .star.active {
+      color: #ffc107;
+      transform: scale(1.1);
+    }
+    
+    .rating-text {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 15px 0;
+    }
+    
+    .like-btn {
+      background: none;
+      border: 2px solid #e91e63;
+      color: #e91e63;
+      padding: 8px 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .like-btn:hover {
+      background: #e91e63;
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    .like-btn.liked {
+      background: #e91e63;
+      color: white;
+    }
+    
+    .share-btn {
+      background: none;
+      border: 2px solid #4caf50;
+      color: #4caf50;
+      padding: 8px 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .share-btn:hover {
+      background: #4caf50;
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    .comments-section {
+      margin-top: 20px;
+      text-align: left;
+    }
+    
+    .comment-input {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .comment-input input {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #e3f2fd;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      transition: border-color 0.3s ease;
+    }
+    
+    .comment-input input:focus {
+      outline: none;
+      border-color: #42a5f5;
+    }
+    
+    .comment-input button {
+      background: linear-gradient(135deg, #42a5f5 0%, #2196f3 100%);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    
+    .comment-input button:hover {
+      background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+      transform: translateY(-2px);
+    }
+    
+    .comment-list {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    
+    .comment-item {
+      background: #f8f9fa;
+      padding: 10px 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border-left: 4px solid #42a5f5;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #4caf50;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      z-index: 1000;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      max-width: 300px;
+    }
+    
+    .notification.show {
+      transform: translateX(0);
+    }
+    
+    .notification.warning {
+      background: #ff9800;
+    }
+    
+    .notification.error {
+      background: #f44336;
+    }
+    
+    .reset-btn {
+      background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .reset-btn:hover {
+      background: linear-gradient(135deg, #f57c00 0%, #e65100 100%);
+      transform: translateY(-2px);
+    }
+    
+    @media (max-width: 768px) {
+      .dish-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      
+      .actions {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .comfort-message {
+        margin: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>😢 Comfort Food for Sad Moments</h1>
+    <a href="#" class="back-btn" onclick="goBack()">← Back</a>
+  </header>
+
+  <div class="comfort-message">
+    <h3>We're here to comfort you 💙</h3>
+    <p>Sometimes we all need a little comfort food to brighten our day. These dishes are specially curated to bring you warmth and joy.</p>
+  </div>
+
+  <div class="dish-grid" id="dishGrid">
+    <!-- Dishes will be populated by JavaScript -->
+  </div>
+
+  <div class="notification" id="notification"></div>
+
+  <script>
+    // Sample dish data
+    const dishes = [
+      {
+        id: 1,
+        name: "Creamy Mac & Cheese",
+        price: 120,
+        image: "https://images.unsplash.com/photo-1543339494-b4cd4f7ba686?w=300&h=200&fit=crop",
+        description: "Rich and creamy comfort food"
+      },
+      {
+        id: 2,
+        name: "Chocolate Brownie Sundae",
+        price: 95,
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=300&h=200&fit=crop",
+        description: "Warm brownie with vanilla ice cream"
+      },
+      {
+        id: 3,
+        name: "Chicken Noodle Soup",
+        price: 85,
+        image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=300&h=200&fit=crop",
+        description: "Warm, healing soup for the soul"
+      },
+      {
+        id: 4,
+        name: "Grilled Cheese & Tomato Soup",
+        price: 75,
+        image: "https://images.unsplash.com/photo-1528736235302-52922df5c122?w=300&h=200&fit=crop",
+        description: "Classic comfort combo"
+      },
+      {
+        id: 5,
+        name: "Warm Apple Pie",
+        price: 65,
+        image: "https://images.unsplash.com/photo-1535920527002-b35e96722fa4?w=300&h=200&fit=crop",
+        description: "Homemade pie with cinnamon"
+      },
+      {
+        id: 6,
+        name: "Hot Chocolate with Marshmallows",
+        price: 55,
+        image: "https://images.unsplash.com/photo-1542990253-a781e04c0082?w=300&h=200&fit=crop",
+        description: "Rich cocoa to warm your heart"
+      },
+      {
+        id: 7,
+        name: "Butter Chicken with Naan",
+        price: 145,
+        image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=300&h=200&fit=crop",
+        description: "Creamy, flavorful Indian comfort"
+      },
+      {
+        id: 8,
+        name: "Loaded Mashed Potatoes",
+        price: 90,
+        image: "https://images.unsplash.com/photo-1518013431117-eb1465fa5752?w=300&h=200&fit=crop",
+        description: "Creamy potatoes with all the fixings"
+      },
+      {
+        id: 9,
+        name: "Pancakes with Maple Syrup",
+        price: 70,
+        image: "https://images.unsplash.com/photo-1506084868230-bb9d95c24759?w=300&h=200&fit=crop",
+        description: "Fluffy pancakes to brighten your day"
+      },
+      {
+        id: 10,
+        name: "Warm Cinnamon Roll",
+        price: 60,
+        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=300&h=200&fit=crop",
+        description: "Sweet, warm pastry with glaze"
+      }
+    ];
+
+    // Initialize data storage
+    let dishData = {};
+    dishes.forEach(dish => {
+      dishData[dish.id] = {
+        rating: 0,
+        likes: Math.floor(Math.random() * 50) + 10,
+        liked: false,
+        comments: []
+      };
+    });
+
+    function createDishCard(dish) {
+      const data = dishData[dish.id];
+      
+      return `
+        <div class="card">
+          <img src="${dish.image}" alt="${dish.name}" loading="lazy">
+          <h2>${dish.name}</h2>
+          <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">${dish.description}</p>
+          <p class="price">₹${dish.price}</p>
+          
+          <div class="rating">
+            <div class="rating-stars" data-dish-id="${dish.id}">
+              ${[1,2,3,4,5].map(star => `<span class="star ${star <= data.rating ? 'active' : ''}" data-rating="${star}">★</span>`).join('')}
+            </div>
+            <div class="rating-text">${data.rating > 0 ? `${data.rating}/5 stars` : 'Rate this dish'}</div>
+          </div>
+          
+          <div class="actions">
+            <button class="like-btn ${data.liked ? 'liked' : ''}" onclick="toggleLike(${dish.id})">
+              <span>${data.liked ? '❤️' : '🤍'}</span>
+              <span>${data.likes}</span>
+            </button>
+            <button class="share-btn" onclick="shareDish('${dish.name}')">
+              📤 Share
+            </button>
+          </div>
+          
+          <div class="comments-section">
+            <div class="comment-input">
+              <input type="text" placeholder="Share your comfort thoughts..." id="comment-${dish.id}">
+              <button onclick="addComment(${dish.id})">💬 Add</button>
+            </div>
+            <div class="comment-list" id="comments-${dish.id}">
+              ${data.comments.map(comment => `<div class="comment-item">${comment}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDishes() {
+      const grid = document.getElementById('dishGrid');
+      grid.innerHTML = dishes.map(dish => createDishCard(dish)).join('');
+      
+      // Add click events to stars
+      document.querySelectorAll('.rating-stars').forEach(container => {
+        container.addEventListener('click', handleRating);
+      });
+    }
+
+    function handleRating(e) {
+      if (e.target.classList.contains('star')) {
+        const dishId = parseInt(e.target.closest('.rating-stars').dataset.dishId);
+        const rating = parseInt(e.target.dataset.rating);
+        
+        dishData[dishId].rating = rating;
+        
+        // Update visual feedback
+        const stars = e.target.parentElement.querySelectorAll('.star');
+        stars.forEach((star, index) => {
+          star.classList.toggle('active', index < rating);
+        });
+        
+        // Update rating text
+        const ratingText = e.target.closest('.rating').querySelector('.rating-text');
+        ratingText.textContent = `${rating}/5 stars`;
+        
+        showNotification(`Rated ${rating} stars! Thanks for your feedback 💙`);
+      }
+    }
+
+    function toggleLike(dishId) {
+      const data = dishData[dishId];
+      
+      data.liked = !data.liked;
+      data.likes += data.liked ? 1 : -1;
+      
+      const button = document.querySelector(`button[onclick="toggleLike(${dishId})"]`);
+      const heartSpan = button.querySelector('span:first-child');
+      const countSpan = button.querySelector('span:last-child');
+      
+      heartSpan.textContent = data.liked ? '❤️' : '🤍';
+      countSpan.textContent = data.likes;
+      button.classList.toggle('liked', data.liked);
+      
+      showNotification(data.liked ? 'Added to favorites! 💙' : 'Removed from favorites');
+    }
+
+    function addComment(dishId) {
+      const input = document.getElementById(`comment-${dishId}`);
+      const comment = input.value.trim();
+      
+      if (comment) {
+        dishData[dishId].comments.push(comment);
+        
+        const commentList = document.getElementById(`comments-${dishId}`);
+        const commentDiv = document.createElement('div');
+        commentDiv.className = 'comment-item';
+        commentDiv.textContent = comment;
+        commentList.appendChild(commentDiv);
+        
+        input.value = '';
+        showNotification('Comment added! Thanks for sharing 💙');
+      }
+    }
+
+    function shareDish(dishName) {
+      if (navigator.share) {
+        navigator.share({
+          title: `Check out this comfort food: ${dishName}`,
+          text: `Found this amazing comfort food on Dine Flow: ${dishName}`,
+          url: window.location.href
+        });
+      } else {
+        // Fallback for browsers that don't support Web Share API
+        const text = `Check out this comfort food: ${dishName} on Dine Flow!`;
+        navigator.clipboard.writeText(text).then(() => {
+          showNotification('Dish details copied to clipboard! 📋');
+        });
+      }
+    }
+
+    function showNotification(message, type = 'success') {
+      const notification = document.getElementById('notification');
+      notification.textContent = message;
+      notification.className = 'notification';
+      
+      if (type === 'warning') {
+        notification.classList.add('warning');
+      } else if (type === 'error') {
+        notification.classList.add('error');
+      }
+      
+      notification.classList.add('show');
+      
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+
+    function goBack() {
+      window.history.back();
+    }
+
+    // Initialize the page
+    renderDishes();
+  </script>
+</body>
+</html>

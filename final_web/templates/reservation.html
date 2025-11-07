@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reservation - Dine Flow</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f3e8ff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #5b21b6;
+    }
+
+    .reservation-form {
+      max-width: 600px;
+      background: #fff;
+      margin: 30px auto;
+      padding: 25px 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(91, 33, 182, 0.2);
+    }
+
+    .reservation-form label {
+      display: block;
+      margin-top: 15px;
+      color: #4c1d95;
+      font-weight: bold;
+    }
+
+    .reservation-form input,
+    .reservation-form select,
+    .reservation-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #d8b4fe;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+
+    .reservation-form button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #7c3aed;
+      color: white;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .reservation-form button:hover {
+      background: #6d28d9;
+    }
+
+    .note {
+      text-align: center;
+      color: #6b21a8;
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📅 Reserve a Table</h1>
+
+  <form class="reservation-form" action="#" method="post">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" required />
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required />
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" required />
+
+    <label for="date">Date</label>
+    <input type="date" id="date" name="date" required />
+
+    <label for="time">Time</label>
+    <input type="time" id="time" name="time" required />
+
+    <label for="guests">Number of Guests</label>
+    <select id="guests" name="guests" required>
+      <option value="" disabled selected>Select guests</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3-4">3–4</option>
+      <option value="5-6">5–6</option>
+      <option value="7+">7+</option>
+    </select>
+
+    <label for="requests">Special Requests</label>
+    <textarea id="requests" name="requests" rows="3" placeholder="Optional..."></textarea>
+
+    <button type="submit">Book Now</button>
+  </form>
+
+  <div class="note">We’ll confirm your reservation via phone or email shortly.</div>
+
+</body>
+</html>
